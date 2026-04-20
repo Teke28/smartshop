@@ -1,72 +1,152 @@
-# SmartShop
+# 🛒 SmartShop
 
-SmartShop is a responsive full-stack eCommerce starter built with HTML, CSS, JavaScript, PHP, and MySQL. It includes customer browsing, authentication, AJAX cart updates, checkout, order history, and an admin dashboard for managing products, users, and order statuses.
+SmartShop is a **responsive full-stack eCommerce web application** built using **HTML, CSS, JavaScript, PHP, and MySQL**. It simulates a real-world online shopping platform with user authentication, dynamic cart functionality, order processing, and an admin dashboard.
 
-## Features
+---
 
-- Customer registration, login, logout, and session-based authentication
-- Password hashing with `password_hash()` and verification with `password_verify()`
-- Product catalog with category filters and live search suggestions
-- AJAX-powered cart updates with quantity changes and item removal
-- Checkout flow with billing form and simulated payment recording
-- Order history for customers
-- Admin dashboard with metrics, product CRUD, user role management, and order status updates
-- PDO prepared statements, escaped output, and CSRF protection
-- Responsive UI with modern cards, gradients, and mobile navigation
+## 🚀 Features
 
-## Quick Start
+### 👤 Customer Features
 
-1. Place the project inside your XAMPP `htdocs` folder.
-2. Start Apache and MySQL from XAMPP.
-3. Visit the project in your browser, for example:
-   `http://localhost/2026-04-20-we-develop-this-project-advanced-full/`
-4. The app will try to create the `smartshop` database automatically using the default MySQL credentials in [`includes/db.php`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/includes/db.php).
-5. If automatic database creation is not allowed, create a database manually and import [`database.sql`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/database.sql).
+* User registration, login, and logout
+* Secure authentication using sessions
+* Browse products with category filtering
+* Live search suggestions
+* Add to cart (AJAX-based)
+* Update cart quantities and remove items
+* Checkout with simulated payment
+* View order history
 
-## Default Database Settings
+---
 
-- Host: `127.0.0.1`
-- Port: `3306`
-- Database: `smartshop`
-- User: `root`
-- Password: empty
+### 🛠️ Admin Features
 
-You can change these in [`includes/db.php`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/includes/db.php) or by setting:
+* Admin dashboard with system metrics
+* Product management (Create, Read, Update, Delete)
+* User role management
+* Order status updates (Pending → Shipped → Delivered)
 
-- `SMARTSHOP_DB_HOST`
-- `SMARTSHOP_DB_PORT`
-- `SMARTSHOP_DB_NAME`
-- `SMARTSHOP_DB_USER`
-- `SMARTSHOP_DB_PASS`
+---
 
-## Demo Admin Account
+## 🔒 Security Features
 
-- Email: `admin@smartshop.com`
-- Password: `Admin@123`
+* Password hashing using `password_hash()`
+* Secure login with `password_verify()`
+* PDO prepared statements (SQL Injection protection)
+* CSRF protection
+* Escaped output (XSS prevention)
 
-The first request seeds this account automatically if the `users` table is empty.
+---
 
-## Main Pages
+## 🧰 Tech Stack
 
-- Storefront: [`index.php`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/index.php)
-- Product detail: [`product.php`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/product.php)
-- Cart: [`cart.php`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/cart.php)
-- Checkout: [`checkout.php`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/checkout.php)
-- User orders: [`orders.php`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/orders.php)
-- Admin dashboard: [`admin/dashboard.php`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/admin/dashboard.php)
+* **Frontend:** HTML5, CSS3, JavaScript
+* **Backend:** PHP
+* **Database:** MySQL
+* **Server:** WAMP / XAMPP
 
-## Suggested Manual Tests
+---
 
-- Register a new customer account
-- Log in and add multiple products to the cart
-- Update cart quantities and remove items
-- Complete checkout and confirm the order appears in order history
-- Log in as admin and update an order from `Pending` to `Shipped` or `Delivered`
-- Create, edit, and delete a product from the admin panel
-- Change a user's role from `user` to `admin`
+## 📁 Project Structure
 
-## Notes
+* `admin/` – Admin dashboard and management tools
+* `api/` – Backend API endpoints
+* `assets/` – CSS, JavaScript, and images
+* `includes/` – Shared PHP files (DB, auth, functions)
 
-- Uploaded product images are saved in [`assets/images/uploads`](C:/Users/Tekele/Documents/Codex/2026-04-20-we-develop-this-project-advanced-full/assets/images/uploads).
-- The cart is database-backed, so it persists per logged-in user.
-- Payment is simulated only; there is no live gateway integration in this version.
+---
+
+## ⚙️ Setup Instructions
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Teke28/smartshop.git
+   ```
+
+2. Move project to your server folder:
+
+   * WAMP → `www`
+   * XAMPP → `htdocs`
+
+3. Start Apache and MySQL
+
+4. Open in browser:
+
+   ```
+   http://localhost/smartshop/
+   ```
+
+5. Setup database:
+
+   * Import `database.sql` manually
+     OR
+   * Let the app auto-create it (if enabled in `includes/db.php`)
+
+---
+
+## 🗄️ Default Database Settings
+
+* Host: `127.0.0.1`
+* Port: `3306`
+* Database: `smartshop`
+* User: `root`
+* Password: *(empty)*
+
+---
+
+## 👨‍💼 Demo Admin Account
+
+* Email: `admin@smartshop.com`
+* Password: `Admin@123`
+
+---
+
+## 📄 Main Pages
+
+* Home → `index.php`
+* Product → `product.php`
+* Cart → `cart.php`
+* Checkout → `checkout.php`
+* Orders → `orders.php`
+* Admin → `admin/dashboard.php`
+
+---
+
+## 🧪 Suggested Testing
+
+* Register a new user
+* Add products to cart
+* Update/remove items
+* Complete checkout
+* Verify order history
+* Login as admin and manage products/orders
+
+---
+
+## 📌 Notes
+
+* Uploaded images are stored in:
+
+  ```
+  assets/images/uploads/
+  ```
+* Cart is database-based (persistent per user)
+* Payment is simulated (no real gateway integration yet)
+
+---
+
+## 🚀 Future Improvements
+
+* Real payment gateway integration
+* REST API version
+* React / Vue frontend
+* Advanced analytics dashboard
+* Performance optimization
+
+---
+
+## 👨‍💻 Author
+
+**Tekele Tesfeye**
+Computer Science Student | Full-Stack Developer
